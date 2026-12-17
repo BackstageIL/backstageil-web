@@ -52,6 +52,12 @@ ignores them and rewrites the lockfile, so use `npx npm@11 install` if the local
 3. Test before push: check, lint, format:check, test and build must pass; the PR says how it was tested.
 4. `main` is protected: PR only, the `ci` check must pass, squash merge.
 
+## Maintenance
+
+Agents that keep the app running follow the guide for both repos:
+[backstageil-api/docs/maintenance.md](https://github.com/BackstageIL/backstageil-api/blob/main/docs/maintenance.md)
+(what you may do alone, what needs Uriel's OK, what never to do).
+
 ## Confidential info never goes into this repo
 
 `.env` files, tokens and the Vercel deploy hook URL stay out of the repo (Vercel/GitHub settings
