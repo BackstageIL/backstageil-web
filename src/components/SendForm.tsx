@@ -101,10 +101,10 @@ export default function SendForm({ venues, texts, apiUrl }: Props) {
   const [formKey, setFormKey] = useState(0);
   const [note, setNote] = useState("");
 
-  // The page is built without a URL: the starting choice (?kind=&venue=&hall=) is read once it
+  // The page is built without a URL: the starting choice (#kind=&venue=&hall=) is read once it
   // loads, along with the time the form was opened.
   useEffect(() => {
-    const target = readTarget(location.search);
+    const target = readTarget(location.hash || location.search); // "?": links from before BSIL-89
     /* eslint-disable react-hooks/set-state-in-effect -- one-time sync from the URL */
     setKind(target.kind);
     if (target.venue && venues.some((v) => v.slug === target.venue)) {

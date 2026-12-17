@@ -20,7 +20,10 @@ export interface SendTarget {
 
 const MAX_NOTE = 600;
 
-/** Link to the form, e.g. /he/send/?kind=photos&venue=habima-theater&hall=rovina-hall */
+/**
+ * Link to the form, e.g. /he/send/#kind=photos&venue=habima-theater&hall=rovina-hall
+ * After "#", not "?": search engines would crawl every "?" link as another copy of the form (BSIL-89).
+ */
 export function sendPath(locale: Locale, target: SendTarget = {}): string {
   const params = new URLSearchParams();
   if (target.kind) params.set("kind", target.kind);
@@ -28,12 +31,12 @@ export function sendPath(locale: Locale, target: SendTarget = {}): string {
   if (target.hall) params.set("hall", target.hall);
   if (target.note) params.set("note", target.note.slice(0, MAX_NOTE));
   const query = params.toString();
-  return localePath(locale, "/send/") + (query ? `?${query}` : "");
+  return localePath(locale, "/send/") + (query ? `#${query}` : "");
 }
 
-/** The form's starting choice from the page address (unknown values are ignored). */
+/** The form's starting choice from the address' "#..." or "?..." part (unknown values are ignored). */
 export function readTarget(search: string): Required<Pick<SendTarget, "kind">> & SendTarget {
-  const params = new URLSearchParams(search);
+  const params = new URLSearchParams(search.replace(/^#/, ""));
   const kind = params.get("kind");
   const slug = (value: string | null) =>
     value && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(value) ? value : undefined;
