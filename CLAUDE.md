@@ -34,8 +34,9 @@ ignores them and rewrites the lockfile, so use `npx npm@11 install` if the local
   to be listed write to the contact email (handled outside the site).
 - React only where the page needs interactivity (islands with `client:*`); everything else is
   `.astro` rendered to HTML at build time.
-- Every UI string through i18n (English first, Hebrew later): no hard-coded copy in components.
-  Use logical CSS (`ms-`/`pe-`/`start`/`end`) so RTL works later.
+- Every UI string through i18n, in both `src/i18n/en.ts` and `he.ts` (same keys, the type check fails
+  otherwise): no hard-coded copy in components. The Hebrew pages keep the left-to-right layout
+  (`<html dir="ltr">`); set the direction on the text itself. Use logical CSS (`ms-`/`pe-`/`start`/`end`).
 - Mobile-first (used backstage on phones); light/dark follows the device.
 - Content is neutral facts from the API; the site never stores or shows personal contact
   details. The project email (`PUBLIC_CONTACT_EMAIL`) is the site's contact address; the only
