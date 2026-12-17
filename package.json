@@ -51,17 +51,20 @@
     "vitest": "^5.1.2"
   },
   "overrides": {
+    "svgo": {
+      "css-what": "^8.1.0"
+    },
     "openapi-typescript": {
       "typescript": "$typescript"
     },
     "eslint": {
-      "minimatch": "^11.0.5"
+      "minimatch": "^11.0.10"
     },
     "@eslint/config-array": {
-      "minimatch": "^11.0.5"
+      "minimatch": "^11.0.10"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.5"
+      "minimatch": "^11.0.10"
     }
   }
 }
