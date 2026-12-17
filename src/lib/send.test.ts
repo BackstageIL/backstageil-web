@@ -6,14 +6,14 @@ describe("sendPath", () => {
   it("links to the form in the page language with the target filled in", () => {
     expect(sendPath("en")).toBe("/send/");
     expect(sendPath("he", { kind: "photos", venue: "habima-theater", hall: "rovina-hall" })).toBe(
-      "/he/send/?kind=photos&venue=habima-theater&hall=rovina-hall",
+      "/he/send/#kind=photos&venue=habima-theater&hall=rovina-hall",
     );
   });
 });
 
 describe("readTarget", () => {
-  it("reads the kind, venue and hall from the address", () => {
-    expect(readTarget("?kind=photos&venue=habima-theater&hall=rovina-hall")).toEqual({
+  it.each(["#", "?"])("reads the kind, venue and hall after a %s", (mark) => {
+    expect(readTarget(`${mark}kind=photos&venue=habima-theater&hall=rovina-hall`)).toEqual({
       kind: "photos",
       venue: "habima-theater",
       hall: "rovina-hall",
@@ -80,7 +80,7 @@ describe("note", () => {
       hall: "rovina-hall",
       note: "גובה הגריד: \nמעגלי חשמל: ",
     });
-    expect(readTarget(path.split("?")[1]).note).toBe("גובה הגריד: \nמעגלי חשמל: ");
+    expect(readTarget(path.split("#")[1]).note).toBe("גובה הגריד: \nמעגלי חשמל: ");
     expect(readTarget("note=" + "x".repeat(2000)).note).toHaveLength(600);
     expect(readTarget("kind=photos").note).toBeUndefined();
   });
