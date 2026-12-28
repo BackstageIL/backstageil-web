@@ -380,7 +380,7 @@ export const he: Strings = {
       action: "כתבו לנו",
       subject: "מדריך הספקים: הוספת החברה שלי",
     },
-    disclaimer: "הפרטים מגיעים מהספקים עצמם. BackstageIL לא בודקת ספקים ולא ממליצה עליהם.",
+    disclaimer: "הפרטים נמסרו על ידי הספקים, וכל התקשרות נעשית ישירות מולם.",
     photos: "תמונות",
     logoAlt: (name: string) => `הלוגו של ${name}`,
     photoAlt: (name: string) => `תמונה של ${name}`,
