@@ -388,6 +388,7 @@ export const en = {
     call: "Call",
     whatsapp: "WhatsApp",
     email: "Email",
+    website: "Website",
     contactViaUs: "Ask us to put you in touch",
     contactSubject: (name: string) => `Contact request: ${name}`,
     join: {

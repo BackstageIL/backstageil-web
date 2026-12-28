@@ -371,6 +371,7 @@ export const he: Strings = {
     call: "התקשרו",
     whatsapp: "וואטסאפ",
     email: "אימייל",
+    website: "אתר",
     contactViaUs: "בקשו מאיתנו לחבר אתכם",
     contactSubject: (name: string) => `בקשת קשר: ${name}`,
     join: {
