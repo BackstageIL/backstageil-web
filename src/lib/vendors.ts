@@ -69,6 +69,14 @@ export function internationalDigits(phone: string): string {
   return phone.trim().startsWith("+") ? digits : digits.replace(/^0/, "972");
 }
 
+/**
+ * Whether to show a WhatsApp button for the phone (BSIL-95). Only an explicit `false` hides it,
+ * so a snapshot from an API without the setting keeps the button.
+ */
+export function offersWhatsapp(vendor: Partial<Pick<Vendor, "whatsapp">>): boolean {
+  return vendor.whatsapp !== false;
+}
+
 /** A WhatsApp chat link (opens the app on phones, WhatsApp Web elsewhere). */
 export function whatsappLink(phone: string): string {
   return `https://wa.me/${internationalDigits(phone)}`;

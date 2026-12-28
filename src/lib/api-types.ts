@@ -595,6 +595,10 @@ export interface components {
             phone: string | null;
             /** Email */
             email: string | null;
+            /** Website */
+            website: string | null;
+            /** Whatsapp */
+            whatsapp: boolean;
             logo: components["schemas"]["Picture"] | null;
             /** Pictures */
             pictures: components["schemas"]["Picture"][];

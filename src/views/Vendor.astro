@@ -10,7 +10,7 @@ import { ogImagePath, vendorCard } from "../lib/og-image";
 import { telLink } from "../lib/nearby";
 import { api } from "../lib/site-api";
 import { vendorJsonLd } from "../lib/structured-data";
-import { descriptionIn, whatsappLink } from "../lib/vendors";
+import { descriptionIn, offersWhatsapp, whatsappLink } from "../lib/vendors";
 
 interface Props {
   locale: Locale;
@@ -86,18 +86,25 @@ const button =
           <a href={telLink(vendor.phone)} class:list={[button, "bg-cue text-white"]}>
             {t.call} <bdi class="ms-2 font-normal">{vendor.phone}</bdi>
           </a>
-          <a
-            href={whatsappLink(vendor.phone)}
-            rel="noopener"
-            class:list={[button, "border border-cue text-cue"]}
-          >
-            {t.whatsapp}
-          </a>
+          {offersWhatsapp(vendor) && (
+            <a
+              href={whatsappLink(vendor.phone)}
+              rel="noopener"
+              class:list={[button, "border border-cue text-cue"]}
+            >
+              {t.whatsapp}
+            </a>
+          )}
         </>
       )}
       {vendor.email && (
         <a href={`mailto:${vendor.email}`} class:list={[button, "border border-cue text-cue"]}>
           {t.email} <bdi class="ms-2 font-normal">{vendor.email}</bdi>
+        </a>
+      )}
+      {vendor.website && (
+        <a href={vendor.website} rel="noopener" class:list={[button, "border border-cue text-cue"]}>
+          {t.website}
         </a>
       )}
       {!vendor.phone && !vendor.email && (

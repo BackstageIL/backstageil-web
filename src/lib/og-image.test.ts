@@ -65,6 +65,8 @@ describe("vendorCard", () => {
     districts: [],
     phone: null,
     email: null,
+    website: null,
+    whatsapp: true,
     logo: null,
     pictures: [],
   } satisfies Vendor;

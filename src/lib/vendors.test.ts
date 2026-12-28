@@ -6,6 +6,7 @@ import {
   descriptionIn,
   filterVendors,
   internationalDigits,
+  offersWhatsapp,
   servesDistrict,
   whatsappLink,
 } from "./vendors";
@@ -85,6 +86,12 @@ describe("contact links", () => {
 
   it("builds a wa.me link", () => {
     expect(whatsappLink("+972 54-123-4567")).toBe("https://wa.me/972541234567");
+  });
+
+  it("shows WhatsApp unless the vendor turned it off", () => {
+    expect(offersWhatsapp({ whatsapp: true })).toBe(true);
+    expect(offersWhatsapp({ whatsapp: false })).toBe(false);
+    expect(offersWhatsapp({})).toBe(true); // older API without the setting
   });
 });
 

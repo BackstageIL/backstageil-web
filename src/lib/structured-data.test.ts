@@ -139,6 +139,8 @@ describe("vendorJsonLd", () => {
     districts: [],
     phone: "+972 54-123-4567",
     email: "info@fx.example",
+    website: null,
+    whatsapp: true,
     logo: {
       id: 1,
       caption: null,
