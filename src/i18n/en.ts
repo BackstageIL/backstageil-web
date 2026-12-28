@@ -398,7 +398,7 @@ export const en = {
       subject: "Vendors directory: add my company",
     },
     disclaimer:
-      "Details come from the vendors themselves. BackstageIL doesn't check or endorse vendors.",
+      "Details are provided by the vendors, and any arrangement is made directly with them.",
     photos: "Photos",
     logoAlt: (name: string) => `${name} logo`,
     photoAlt: (name: string) => `Photo from ${name}`,
