@@ -20,6 +20,8 @@ ignores them and rewrites the lockfile, so use `npx npm@11 install` if the local
 - `openapi-typescript` 7.13 declares TypeScript 5 only: it runs on our TypeScript 6 (same output).
 - `css-what` 8 (security fix, BSIL-85) under svgo, until svgo itself moves off css-what 7.
 - `minimatch` 11 (security fix) under ESLint, until ESLint itself moves off minimatch 10.
+- `domutils` 4 and `css-what` 8 (security fix, BSIL-99) under svgo's `css-select`, until css-select itself moves off domutils 3.
+- `js-yaml` 4.3.3 or newer (security fix, BSIL-99) under `@redocly/openapi-core`, until it requires that itself.
   Remove an override once the package's own release covers it.
 
 ## Layout and conventions
